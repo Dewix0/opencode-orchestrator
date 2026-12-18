@@ -1,0 +1,98 @@
+---
+name: opencode-orchestrate
+description: >-
+  Delegate and orchestrate coding, architecture/design, frontend UI, and review
+  subtasks across multiple configured OpenCode models via `opencode run`,
+  always confirming model routing and optional combined native subagent mode
+  with the user first.
+---
+
+# OpenCode Multi-Model Orchestrator
+
+Use this skill to split a task across multiple models using `opencode run`
+(and optionally native host subagents in `combined` mode).
+
+## Step 1: Load User Profile
+
+Read `~/.config/opencode-orchestrator/config.json`.
+- If the file does not exist, run the **`opencode-setup`** workflow first to
+  discover available `opencode models`, save the user's pool, and then continue.
+- Resolve the binary with `OPENCODE_BIN="$(command -v opencode)"` (or
+  `opencodeBin` from `config.json` if set).
+
+## Step 2: Mandatory Pre-Flight Interview (Always Ask)
+
+**NEVER skip this step.** Before dispatching any subagent, ask the user in **one
+compact step**:
+
+1. **Model routing for this task**:
+   - First option `(Recommended)`: the user's saved `"default"` preset from
+     `config.json`, showing each role, model, and allowed effort range.
+   - Alternative options: `"Custom assignment for this task"` (user specifies
+     which model/effort to use for which subtask), or `"Single model only"`.
+2. **`combined` mode**:
+   - Ask whether to enable **`combined` mode** (run native host subagents
+     alongside `opencode run` external models).
+3. **Worktree isolation** *(include when parallel file edits are likely)*:
+   - Ask whether parallel OpenCode workers should run in isolated git
+     worktrees (`-w`) or target strictly disjoint files in the current tree.
+
+### Host Adaptation for Questions
+- **Antigravity**: Use `ask_question` with clear, concise options.
+- **Codex CLI / Codex app**: Present a short numbered list in chat and wait
+  for the user's choice.
+
+## Step 3: Choose Effort Within Allowed Range
+
+For each subtask, pick an effort level **strictly inside** the model's
+configured `efforts` array in `config.json`:
+- **Lowest configured effort** (e.g., `low` or `medium`): small localized
+  edits, style tweaks, quick checks.
+- **Middle configured effort** (e.g., `medium` or `high`): standard feature
+  implementation, UI components/layouts, architecture design, final review.
+- **Highest configured effort** (e.g., `high` or `max`): hard debugging,
+  concurrency/state bugs, complex multi-file logic.
+
+## Step 4: Dispatch Workers
+
+### A. External Models via OpenCode CLI
+Run from the target project's working directory:
+
+```bash
+opencode run -m "<provider/model>#<effort>" --auto --archived "<prompt>"
+```
+
+Useful flags:
+- `-w` / `--worktree`: run in a separate git worktree (use for parallel
+  editing tasks so workers do not overwrite each other).
+- `--format json`: machine-readable output when parsing structured results.
+- `-f <file>`: attach a relevant file to the prompt.
+
+Prompt requirements for every `opencode run` call:
+1. Clear task description, target files, and constraints.
+2. Expected output format.
+3. For **design, architecture, or review** subtasks: explicitly state
+   **`READ-ONLY: Do not modify, create, or delete any files.`**
+
+If a model rejects `#<effort>` because the provider lacks that variant, retry
+without `#<effort>` (or run `opencode-setup` to add `variants` to
+`~/.config/opencode/opencode.jsonc`) and report it clearly.
+
+### B. Native Subagents (`combined` mode only)
+When `combined` mode is enabled:
+- **In Antigravity**: use `invoke_subagent` (`research` for fast read-only
+  codebase/doc lookups; `self` on `pro`/`inherit`/`flash` for tasks needing
+  Antigravity MCP servers such as Figma, Jira, Grafana, or the browser agent).
+  Note that Antigravity `invoke_subagent` accepts `Model` tiers (`inherit`,
+  `pro`, `flash`, `flash_lite`), not arbitrary effort flags.
+- **In Codex CLI / Codex app**: use Codex's native subagents/tools for tasks
+  suited to Codex or its plugins, while delegating other roles (e.g., DeepSeek
+  or frontend/review models) to `opencode run`.
+
+## Step 5: Verify & Synthesize
+
+1. If `-w` worktrees were used, inspect diffs/branches and integrate changes
+   cleanly.
+2. Run relevant tests, linters, or `git diff` checks in the main workspace.
+3. If a **final review** role was selected, run it in read-only mode on the
+   final `git diff` before reporting completion to the user.

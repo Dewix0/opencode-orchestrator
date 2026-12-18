@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "opencodeBin": "opencode",
+  "combinedDefault": false,
+  "models": {
+    "deepseek/deepseek-flash": {
+      "label": "DeepSeek Flash",
+      "efforts": ["medium", "high", "max"],
+      "defaultEffort": "high",
+      "roles": ["coding", "general"]
+    },
+    "openai/gpt-5.4": {
+      "label": "GPT-5.4",
+      "efforts": ["low", "medium"],
+      "defaultEffort": "medium",
+      "roles": ["architecture", "design", "review"]
+    },
+    "openai/gpt-5.4-mini": {
+      "label": "GPT-5.4 Mini",
+      "efforts": ["low", "medium"],
+      "defaultEffort": "medium",
+      "roles": ["frontend", "ui", "layout"]
+    }
+  },
+  "presets": {
+    "default": {
+      "name": "Balanced Multi-Model",
+      "assignments": {
+        "architecture": {
+          "model": "openai/gpt-5.4",
+          "effort": "medium"
+        },
+        "coding": {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high"
+        },
+        "frontend": {
+          "model": "openai/gpt-5.4-mini",
+          "effort": "medium"
+        },
+        "review": {
+          "model": "openai/gpt-5.4",
+          "effort": "medium"
+        }
+      }
+    }
+  }
+}

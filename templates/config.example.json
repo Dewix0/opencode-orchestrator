@@ -2,24 +2,28 @@
   "version": 1,
   "opencodeBin": "opencode",
   "combinedDefault": false,
+  "defaultFallback": ["native"],
   "models": {
     "deepseek/deepseek-flash": {
       "label": "DeepSeek Flash",
-      "efforts": ["medium", "high", "max"],
+      "efforts": ["low", "high", "max"],
       "defaultEffort": "high",
-      "roles": ["coding", "general"]
+      "roles": ["coding", "general"],
+      "fallback": ["openai/gpt-5.4#low", "native"]
     },
     "openai/gpt-5.4": {
       "label": "GPT-5.4",
       "efforts": ["low", "medium"],
       "defaultEffort": "medium",
-      "roles": ["architecture", "design", "review"]
+      "roles": ["architecture", "design", "review"],
+      "fallback": ["deepseek/deepseek-flash#max", "native"]
     },
     "openai/gpt-5.4-mini": {
       "label": "GPT-5.4 Mini",
       "efforts": ["low", "medium"],
       "defaultEffort": "medium",
-      "roles": ["frontend", "ui", "layout"]
+      "roles": ["frontend", "ui", "layout"],
+      "fallback": ["deepseek/deepseek-flash#high", "native"]
     }
   },
   "presets": {

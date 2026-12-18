@@ -80,7 +80,12 @@ Present the discovered models from `opencode models` and ask the user:
    - `architecture` / `design` / `review`
    - `coding` / `general`
    - `frontend` / `ui` / `layout`
-3. **Default preset**: confirm the role-to-model mapping to save as the
+3. **Fallback order (on overload / outage)**: ask which fallback targets to
+   use when a provider is overloaded (`server_is_overloaded`, 429/502/503,
+   timeout) — e.g., another configured OpenCode model (`provider/model#effort`)
+   and/or `"native"` (the host's own subagent), plus a global
+   `defaultFallback` (recommended: `["native"]`).
+4. **Default preset**: confirm the role-to-model mapping to save as the
    `"default"` preset, and whether `combined` mode (native host subagents
    alongside `opencode run`) should be enabled by default.
 
@@ -94,12 +99,14 @@ Keep the interview compact (combine into 1–2 question batches).
      "version": 1,
      "opencodeBin": "opencode",
      "combinedDefault": false,
+     "defaultFallback": ["native"],
      "models": {
        "<provider/model>": {
          "label": "<Display Name>",
-         "efforts": ["medium", "high", "max"],
+         "efforts": ["low", "high", "max"],
          "defaultEffort": "high",
-         "roles": ["coding", "general"]
+         "roles": ["coding", "general"],
+         "fallback": ["<other-provider/model>#<effort>", "native"]
        }
      },
      "presets": {

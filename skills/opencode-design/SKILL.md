@@ -70,3 +70,4 @@ the prompt) concrete design tokens:
      then apply targeted polish.
    - If `combined` mode is enabled in Antigravity, inspect the running page via
      browser/DevTools and fix any visual regressions.
+   - **Fallback:** If `opencode run` fails due to provider overload/outage (`server_is_overloaded`, `429`/`502`/`503`, timeout), follow `models.<model>.fallback` (or `defaultFallback`, including `"native"`) from `config.json` and report the switch.

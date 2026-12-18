@@ -1,7 +1,7 @@
 {
   "name": "opencode-orchestrator",
   "displayName": "OpenCode Orchestrator",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "repository": "https://github.com/Dewix0/opencode-orchestrator",
   "description": "Orchestrate multi-model subagents, frontend design, Roblox/Luau, debugging, architecture council, adversarial tests, and cross-model reviews through OpenCode CLI across Antigravity, Codex CLI/app, and DeepSeek Harness.",
   "logo": "assets/logo.svg",

@@ -33,6 +33,10 @@ To avoid redundant CLI hops, subtasks assigned to the host's own model family ar
 - **DeepSeek Harness (`dsh`)**: DeepSeek models (`deepseek/*`) run via native `dsh` subagents; non-DeepSeek models (e.g., OpenAI / Codex) run via `opencode run`.
 - **Antigravity**: Gemini / MCP / browser tasks run via native `invoke_subagent` (in `combined` mode); external models run via `opencode run`.
 
+### Automatic Provider Fallback
+
+Each model in `~/.config/opencode-orchestrator/config.json` can define a `fallback` list (plus a global `defaultFallback`). If `opencode run` hits `server_is_overloaded`, `429`/`502`/`503`, quota exhaustion, or a timeout, the orchestrator automatically walks the fallback chain — e.g. switching from an overloaded OpenAI/Codex gateway to `deepseek/deepseek-flash#max` or `"native"` host subagents — and reports the switch.
+
 ---
 
 ## Prerequisites
@@ -126,6 +130,7 @@ See [`templates/config.example.json`](templates/config.example.json) for the pro
 3. В Antigravity, Codex или DeepSeek Harness попроси агента запустить `opencode-setup` — он сам посмотрит доступные `opencode models`, предложит выбрать модели/уровни effort и сохранит профиль в `~/.config/opencode-orchestrator/config.json`.
 4. Используй нужный скилл под задачу: `opencode-orchestrate`, `opencode-review`, `opencode-design`, `opencode-roblox`, `opencode-debug`, `opencode-council`, `opencode-test`.
 5. **Умный выбор способа запуска:** модели «своего» харнеса по умолчанию запускаются нативно (Codex в Codex, DeepSeek в `dsh`, Gemini в Antigravity), а остальные — через `opencode run`.
+6. **Авто-fallback при перегрузке:** в `config.json` можно задать цепочку `fallback` для каждой модели и `defaultFallback` (включая `"native"`). Если провайдер отдаёт `server_is_overloaded` / `429` / `502` / таймаут, задача автоматически уходит на запасную модель или нативному субагенту.
 
 ---
 

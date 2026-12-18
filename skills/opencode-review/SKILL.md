@@ -59,6 +59,8 @@ The prompt MUST include:
   - **Minor** (style, clarity)
   - Each finding must reference `file:line` and a concrete fix suggestion.
 
+**Fallback:** If `opencode run` fails due to provider overload/outage (`server_is_overloaded`, `429`/`502`/`503`, timeout), follow `models.<model>.fallback` (or `defaultFallback`, including `"native"`) from `config.json` and report the switch.
+
 ## Step 4: Present Findings & Next Step
 
 Present the structured review concisely to the user and ask whether they want

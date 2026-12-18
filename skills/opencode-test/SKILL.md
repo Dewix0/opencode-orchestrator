@@ -45,3 +45,5 @@ Instruct the model to:
 After `opencode run` finishes, run the test suite yourself and report:
 - Which new tests passed
 - Any real bugs or edge-case failures uncovered by the new tests.
+
+**Fallback:** If `opencode run` fails due to provider overload/outage (`server_is_overloaded`, `429`/`502`/`503`, timeout), follow `models.<model>.fallback` (or `defaultFallback`, including `"native"`) from `config.json` and report the switch.

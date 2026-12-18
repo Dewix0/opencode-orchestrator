@@ -100,6 +100,22 @@ If a model rejects `#<effort>` because the provider lacks that variant, retry
 without `#<effort>` (or run `opencode-setup` to add `variants` to
 `~/.config/opencode/opencode.jsonc`) and report it clearly.
 
+### Fallback on Provider Outage / Overload
+
+If `opencode run` fails with an upstream/provider error (`server_is_overloaded`,
+HTTP `429`/`502`/`503`/`504`, rate limit, quota exhaustion, timeout, or
+unreachable endpoint):
+1. Look up `models.<model>.fallback` in `~/.config/opencode-orchestrator/config.json`
+   (or `defaultFallback` if unset).
+2. Walk the list in order:
+   - **`<provider/model>` or `<provider/model>#<effort>`**: retry via `opencode run`
+     (or natively if it matches the active host harness).
+   - **`"native"`**: execute the subtask natively via the active host harness
+     (`invoke_subagent` in Antigravity; native subagents in Codex CLI/app or
+     DeepSeek Harness `dsh`).
+3. Always report the fallback clearly to the user:
+   `<primary> unavailable (<reason>) -> fell back to <target>`.
+
 ### B. Native Subagents (`combined` mode only)
 When `combined` mode is enabled:
 - **In Antigravity**: use `invoke_subagent` (`research` for fast read-only

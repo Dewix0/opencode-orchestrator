@@ -47,3 +47,5 @@ The prompt MUST include:
   2. **Minimal fix plan** and how to verify it.
 
 Present the diagnosis to the user and ask whether to apply the fix.
+
+**Fallback:** If `opencode run` fails due to provider overload/outage (`server_is_overloaded`, `429`/`502`/`503`, timeout), follow `models.<model>.fallback` (or `defaultFallback`, including `"native"`) from `config.json` and report the switch.

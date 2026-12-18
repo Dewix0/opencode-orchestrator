@@ -71,3 +71,4 @@ Include these non-negotiable rules in every `opencode run` prompt:
   (`READ-ONLY: Do not modify, create, or delete any files.`).
 - After completion, verify `git diff` (and `rojo sourcemap` / `selene` /
   `luau-lsp` if installed in the project).
+- **Fallback:** If `opencode run` fails due to provider overload/outage (`server_is_overloaded`, `429`/`502`/`503`, timeout), follow `models.<model>.fallback` (or `defaultFallback`, including `"native"`) from `config.json` and report the switch.

@@ -55,6 +55,28 @@ configured `efforts` array in `config.json`:
 
 ## Step 4: Dispatch Workers
 
+### Native vs. OpenCode Dispatch (Avoid Redundant Hops)
+
+Always check which harness is currently running and route same-provider
+subtasks natively by default:
+
+- **In Codex CLI / Codex app**: subtasks assigned to OpenAI / Codex models
+  (`openai/*`, `codex-lb/*`, `gpt-*`) MUST be dispatched **natively** using
+  Codex's built-in subagent mechanism by default instead of calling
+  `opencode run`. Use `opencode run` only for non-Codex models (e.g.,
+  `deepseek/*`, `anthropic/*`, `google/*`).
+- **In DeepSeek Harness (`dsh`)**: subtasks assigned to DeepSeek models
+  (`deepseek/*`) MUST be dispatched **natively** using DeepSeek Harness's
+  built-in subagent mechanism by default instead of calling `opencode run`. Use
+  `opencode run` only for non-DeepSeek models (e.g., `openai/*`, `codex-lb/*`,
+  `anthropic/*`, `google/*`).
+- **In Antigravity**: use `invoke_subagent` for Gemini / MCP / browser tasks
+  (when `combined` mode is enabled), and `opencode run` for external models
+  (`deepseek/*`, `openai/*`, `codex-lb/*`, etc.).
+- **Override**: if the user explicitly asks to force `opencode run` even for a
+  same-provider model (e.g., to use a custom gateway or `-w` worktree), honor
+  that request.
+
 ### A. External Models via OpenCode CLI
 Run from the target project's working directory:
 

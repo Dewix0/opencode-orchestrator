@@ -25,6 +25,16 @@ It lets your primary agent route coding, frontend UI design, Roblox/Luau game de
 
 ---
 
+## Smart Host-Native Dispatch
+
+To avoid redundant CLI hops, subtasks assigned to the host's own model family are dispatched **natively** by default (unless you explicitly ask to force `opencode run`):
+
+- **Codex CLI / Codex app**: OpenAI / Codex models (`openai/*`, `codex-lb/*`, `gpt-*`) run via native Codex subagents; non-Codex models (e.g., DeepSeek) run via `opencode run`.
+- **DeepSeek Harness (`dsh`)**: DeepSeek models (`deepseek/*`) run via native `dsh` subagents; non-DeepSeek models (e.g., OpenAI / Codex) run via `opencode run`.
+- **Antigravity**: Gemini / MCP / browser tasks run via native `invoke_subagent` (in `combined` mode); external models run via `opencode run`.
+
+---
+
 ## Prerequisites
 
 1. **OpenCode CLI** installed and available in `$PATH`:
@@ -115,6 +125,7 @@ See [`templates/config.example.json`](templates/config.example.json) for the pro
 2. Запусти `./install.sh --all` (или `--antigravity`, `--codex`, `--deepseek` / `--dsh`; можно выбрать `--core` или `--skills design,roblox`).
 3. В Antigravity, Codex или DeepSeek Harness попроси агента запустить `opencode-setup` — он сам посмотрит доступные `opencode models`, предложит выбрать модели/уровни effort и сохранит профиль в `~/.config/opencode-orchestrator/config.json`.
 4. Используй нужный скилл под задачу: `opencode-orchestrate`, `opencode-review`, `opencode-design`, `opencode-roblox`, `opencode-debug`, `opencode-council`, `opencode-test`.
+5. **Умный выбор способа запуска:** модели «своего» харнеса по умолчанию запускаются нативно (Codex в Codex, DeepSeek в `dsh`, Gemini в Antigravity), а остальные — через `opencode run`.
 
 ---
 

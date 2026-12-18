@@ -36,9 +36,14 @@ Codex CLI / Codex app / DeepSeek Harness (`dsh`)):
    - Bugs & security only
    - UI / frontend / layout
 
-## Step 3: Run Read-Only Review via OpenCode
+## Step 3: Run Read-Only Review
 
-Run `opencode run` from the project root with strict read-only instructions:
+**Host-native dispatch rule:**
+- In **Codex CLI / Codex app**, run OpenAI/Codex reviewers (`openai/*`, `codex-lb/*`, `gpt-*`) natively via Codex subagents by default; use `opencode run` for other providers (unless the user asks to force `opencode run`).
+- In **DeepSeek Harness (`dsh`)**, run DeepSeek reviewers (`deepseek/*`) natively via `dsh` subagents by default; use `opencode run` for other providers.
+- In **Antigravity**, use `opencode run` for external models (and `invoke_subagent` if a native Gemini review is requested).
+
+Run `opencode run` (when using OpenCode) from the project root with strict read-only instructions:
 
 ```bash
 opencode run -m "<provider/model>#<effort>" --auto --archived "<review_prompt>"

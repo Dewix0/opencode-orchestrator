@@ -13,13 +13,9 @@ Roblox Studio, Roblox UI).
 
 ## Host Adaptation
 
-- **Antigravity**: Use `ask_question` for routing choices. In `combined` mode,
-  use native Roblox Studio MCP tools (if connected) for live `DataModel`
-  inspection, playtest, and Output log checks while OpenCode writes/reviews
-  Luau files.
-- **Codex CLI / Codex app / DeepSeek Harness (`dsh`)**: Present a short
-  numbered list in chat. In `combined` mode, use native host tools / Roblox
-  Studio MCP alongside `opencode run`.
+- **Antigravity**: Use `ask_question` for routing choices. In `combined` mode, use native `invoke_subagent` / Roblox Studio MCP tools (if connected) for live `DataModel` inspection, playtest, and Output log checks while `opencode run` writes/reviews Luau files.
+- **Codex CLI / Codex app**: Present a short numbered list in chat. Run OpenAI/Codex models (`openai/*`, `codex-lb/*`, `gpt-*`) natively via Codex subagents by default; use `opencode run` for other providers (unless forced). In `combined` mode, use native host tools / Roblox Studio MCP alongside `opencode run`.
+- **DeepSeek Harness (`dsh`)**: Present a short numbered list in chat. Run DeepSeek models (`deepseek/*`) natively via `dsh` subagents by default; use `opencode run` for other providers (unless forced). In `combined` mode, use native host tools / Roblox Studio MCP alongside `opencode run`.
 
 ## Step 1: Load User Profile & Inspect Project
 

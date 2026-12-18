@@ -14,11 +14,9 @@ templates.
 
 ## Host Adaptation
 
-- **Antigravity**: Use `ask_question` for choices. In `combined` mode, use the
-  browser agent or Chrome DevTools MCP after generation to visually inspect
-  spacing, contrast, and responsive breakpoints.
-- **Codex CLI / Codex app / DeepSeek Harness (`dsh`)**: Present a short
-  numbered list in chat and wait for the user's reply.
+- **Antigravity**: Use `ask_question` for choices. Use `invoke_subagent` for native Gemini/MCP/browser work (in `combined` mode, use the browser agent or Chrome DevTools MCP after generation to visually inspect spacing, contrast, and responsive breakpoints), and `opencode run` for external models.
+- **Codex CLI / Codex app**: Present a short numbered list in chat and wait for the user's reply. Run OpenAI/Codex models (`openai/*`, `codex-lb/*`, `gpt-*`) natively via Codex subagents by default; use `opencode run` for other providers (unless forced).
+- **DeepSeek Harness (`dsh`)**: Present a short numbered list in chat and wait for the user's reply. Run DeepSeek models (`deepseek/*`) natively via `dsh` subagents by default; use `opencode run` for other providers (unless forced).
 
 ## Step 1: Load User Profile
 

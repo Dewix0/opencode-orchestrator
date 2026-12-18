@@ -13,11 +13,9 @@ models to propose and critique architectural approaches in parallel.
 
 ## Host Adaptation
 
-- **Antigravity**: Use `ask_question`; in `combined` mode, include a native
-  `invoke_subagent` (`pro` or `inherit`) perspective alongside OpenCode models.
-- **Codex CLI / Codex app / DeepSeek Harness (`dsh`)**: Present short numbered
-  choices in chat; in `combined` mode, include the host's own analysis
-  alongside `opencode run` responses.
+- **Antigravity**: Use `ask_question`; in `combined` mode, include a native `invoke_subagent` (`pro` or `inherit`) perspective alongside `opencode run` for external models.
+- **Codex CLI / Codex app**: Present short numbered choices in chat. Run OpenAI/Codex members (`openai/*`, `codex-lb/*`, `gpt-*`) natively via Codex subagents by default; use `opencode run` for other providers (unless forced).
+- **DeepSeek Harness (`dsh`)**: Present short numbered choices in chat. Run DeepSeek members (`deepseek/*`) natively via `dsh` subagents by default; use `opencode run` for other providers (unless forced).
 
 ## Step 1: Load Profile & Confirm Council Members (1 Compact Step)
 

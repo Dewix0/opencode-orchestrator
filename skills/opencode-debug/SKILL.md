@@ -12,9 +12,9 @@ model to diagnose root causes before editing code.
 
 ## Host Adaptation
 
-- **Antigravity**: Use `ask_question` for model selection.
-- **Codex CLI / Codex app / DeepSeek Harness (`dsh`)**: Present a short
-  numbered list in chat.
+- **Antigravity**: Use `ask_question` for model selection. Use `invoke_subagent` for native Gemini/MCP/browser work and `opencode run` for external models.
+- **Codex CLI / Codex app**: Present a short numbered list in chat. Run OpenAI/Codex models (`openai/*`, `codex-lb/*`, `gpt-*`) natively via Codex subagents by default; use `opencode run` for other providers (unless forced).
+- **DeepSeek Harness (`dsh`)**: Present a short numbered list in chat. Run DeepSeek models (`deepseek/*`) natively via `dsh` subagents by default; use `opencode run` for other providers (unless forced).
 
 ## Step 1: Gather Evidence & Load Profile
 

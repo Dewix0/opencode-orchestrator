@@ -16,8 +16,8 @@ Use this skill when the user wants to install, configure, or update their
 
 - **Antigravity**: Use `ask_question` for interactive choices whenever
   possible.
-- **Codex CLI / Codex app**: Present concise numbered options in chat and wait
-  for the user's reply.
+- **Codex CLI / Codex app / DeepSeek Harness (`dsh`)**: Present concise
+  numbered options in chat and wait for the user's reply.
 
 ## Step 1: Locate OpenCode and Discover Models
 

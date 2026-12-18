@@ -39,8 +39,8 @@ compact step**:
 
 ### Host Adaptation for Questions
 - **Antigravity**: Use `ask_question` with clear, concise options.
-- **Codex CLI / Codex app**: Present a short numbered list in chat and wait
-  for the user's choice.
+- **Codex CLI / Codex app / DeepSeek Harness (`dsh`)**: Present a short
+  numbered list in chat and wait for the user's choice.
 
 ## Step 3: Choose Effort Within Allowed Range
 
@@ -85,9 +85,9 @@ When `combined` mode is enabled:
   Antigravity MCP servers such as Figma, Jira, Grafana, or the browser agent).
   Note that Antigravity `invoke_subagent` accepts `Model` tiers (`inherit`,
   `pro`, `flash`, `flash_lite`), not arbitrary effort flags.
-- **In Codex CLI / Codex app**: use Codex's native subagents/tools for tasks
-  suited to Codex or its plugins, while delegating other roles (e.g., DeepSeek
-  or frontend/review models) to `opencode run`.
+- **In Codex CLI / Codex app / DeepSeek Harness (`dsh`)**: use the host's
+  native subagents/tools for tasks suited to the host or its plugins, while
+  delegating other roles to `opencode run`.
 
 ## Step 5: Verify & Synthesize
 

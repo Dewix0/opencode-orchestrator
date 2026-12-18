@@ -24,7 +24,7 @@ orchestration workflow.
 ## Step 2: Confirm Reviewer Model & Focus (1 Compact Step)
 
 Ask the user (via `ask_question` in Antigravity, or a short numbered message in
-Codex CLI / Codex app):
+Codex CLI / Codex app / DeepSeek Harness (`dsh`)):
 
 1. **Reviewer model + effort**:
    - First option `(Recommended)`: the `review` assignment from

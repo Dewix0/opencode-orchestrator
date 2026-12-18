@@ -2,6 +2,7 @@
   "name": "opencode-orchestrator",
   "displayName": "OpenCode Orchestrator",
   "version": "0.1.0",
+  "repository": "https://github.com/Dewix0/opencode-orchestrator",
   "description": "Orchestrate multi-model subagents and cross-model code reviews through OpenCode CLI across Antigravity, Codex CLI, and Codex app.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

@@ -64,7 +64,7 @@ If you don't see OpenAI/Codex models in `opencode models` yet:
 Clone the repository and run `install.sh`:
 
 ```bash
-git clone https://github.com/<your-username>/opencode-orchestrator.git
+git clone https://github.com/Dewix0/opencode-orchestrator.git
 cd opencode-orchestrator
 ./install.sh --all
 ```
